@@ -23,7 +23,6 @@
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            overflow-x: hidden;
         }
 
         header {
@@ -32,7 +31,7 @@
             width: 100%;
             z-index: 100;
             background: rgba(10,10,10,0.92);
-            backdrop-filter: blur(14px);
+            backdrop-filter: blur(12px);
         }
         .nav-container {
             max-width: 1100px;
@@ -60,40 +59,560 @@
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 500;
-            transition: color 0.35s;
-            position: relative;
-        }
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--orange);
-            transition: width 0.4s ease;
+            transition: color 0.3s;
         }
         nav a:hover { color: var(--orange); }
-        nav a:hover::after { width: 100%; }
 
-        /* HERO - M3 Touring full car */
+        /* HERO */
         .hero {
             height: 100vh;
-            min-height: 680px;
-            background: 
-                linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.75) 100%),
-                url('https://upload.wikimedia.org/wikipedia/commons/f/f3/2022_BMW_M3_Touring.jpg') center 45%/cover no-repeat;
+            min-height: 640px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.78) 100%),
+                        url('https://images.evo.co.uk/evo/2023/01/BMW%20M3%20Touring%20review-2.jpg?w=1600&q=85') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 0 1.5rem 6rem;
+            padding: 0 1.5rem 5.5rem;
         }
         .hero-content {
-            max-width: 700px;
-            opacity: 0;
-            transform: translateY(50px);
-            animation: heroIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
+            max-width: 680px;
+            animation: fadeUp 1.6s ease forwards;
         }
         .hero-top {
             font-size: 0.8rem;
             letter-spacing: 3px;
+            color: #ccc;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 9vw, 4.6rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 0.7rem;
+        }
+        .hero h1 .orange { color: var(--orange); }
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: #eee;
+            margin-bottom: 1.3rem;
+            font-weight: 500;
+        }
+        .hero-desc {
+            color: #bbb;
+            max-width: 480px;
+            font-size: 1rem;
+        }
+
+        /* Services */
+        .services-section { padding: 4.5rem 1.5rem 3rem; }
+        .services-list { max-width: 720px; margin: 0 auto; }
+        .service-item {
+            border-bottom: 1px solid #222;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .service-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-header {
+            display: flex;
+            gap: 1.3rem;
+            padding: 1.2rem 0;
+            align-items: center;
+            cursor: pointer;
+        }
+        .service-header:hover { background: rgba(232, 93, 4, 0.06); }
+        .service-num {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 1rem;
+            min-width: 32px;
+        }
+        .service-title {
+            flex: 1;
+            color: #ddd;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+        .service-arrow {
+            color: #666;
+            transition: transform 0.4s ease;
+        }
+        .service-item.active .service-arrow {
+            transform: rotate(180deg);
+            color: var(--orange);
+        }
+        .service-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.4s ease;
+            color: #999;
+            font-size: 0.95rem;
+            padding: 0 0 0 45px;
+        }
+        .service-item.active .service-details {
+            max-height: 220px;
+            padding: 0 0 1.4rem 45px;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 4rem 1.5rem 5rem;
+            background: #0f0f0f;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 1s ease;
+        }
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .section-title p { color: var(--text-muted); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            background: #111;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* About */
+        .about { padding: 5rem 1.5rem; }
+        .about-box {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 1s ease;
+        }
+        .about-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .about-box h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+        .about-box p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .location-box {
+            margin-top: 2.5rem;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 1.6rem;
+            text-align: left;
+        }
+        .location-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--orange);
+        }
+        .location-box p {
+            color: #ccc;
+            margin-bottom: 0.9rem;
+        }
+        .location-box a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Booking */
+        .booking {
+            padding: 5rem 1.5rem;
+            background: #0f0f0f;
+        }
+        .booking-form {
+            max-width: 540px;
+            margin: 0 auto;
+            background: #111;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #222;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 1s ease;
+        }
+        .booking-form.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.35rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.95rem;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: var(--orange-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Contact bar */
+        .contact-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            border-top: 1px solid #222;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            z-index: 99;
+        }
+        .contact-phone {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .phone-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+        .phone-text small {
+            display: block;
+            font-size: 0.7rem;
+            color: #888;
+            letter-spacing: 1px;
+        }
+        .phone-text a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        footer {
+            padding: 3rem 1.5rem 6rem;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 700px) {
+            nav ul { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="#" class="logo">LUXY<span>GARAGE</span></a>
+        <nav>
+            <ul>
+                <li><a href="#servicii">Servicii</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#programare">Programare</a></li>
+                <li><a href="https://www.tiktok.com/@luxygarage" target="_blank">TikTok</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-top">LuxyGarage · Iași</div>
+        <h1>DETAILING AUTO<br><span class="orange">PREMIUM</span></h1>
+        <p class="hero-tagline">Mașina ta mereu ca nouă</p>
+        <p class="hero-desc">
+            Facem detailing auto cu răbdare și atenție la detalii. Curățăm interiorul în profunzime, corectăm vopseaua prin polish și o protejăm cu tratament ceramic.
+        </p>
+    </div>
+</section>
+
+<section class="services-section" id="servicii">
+    <div class="services-list">
+        <div class="service-item">
+            <div class="service-header" onclick="toggleService(this)">
+                <span class="service-num">01</span>
+                <span class="service-title">Detailing interior cu injecție-extracție</span>
+                <span class="service-arrow">▼</span>
+            </div>
+            <div class="service-details">
+                Curățare profundă a tapițeriei, mochetei, plafonului și plasticelor. Folosim aparat profesional de injecție-extracție + tratament cu ozon pentru eliminarea mirosurilor.
+            </div>
+        </div>
+        <div class="service-item">
+            <div class="service-header" onclick="toggleService(this)">
+                <span class="service-num">02</span>
+                <span class="service-title">Polish și tratament ceramic</span>
+                <span class="service-arrow">▼</span>
+            </div>
+            <div class="service-details">
+                Corectăm zgârieturile fine și hologramele, apoi aplicăm protecție ceramică de înaltă calitate. Mașina rămâne lucioasă și se spală mult mai ușor.
+            </div>
+        </div>
+        <div class="service-item">
+            <div class="service-header" onclick="toggleService(this)">
+                <span class="service-num">03</span>
+                <span class="service-title">Detailing exterior complet</span>
+                <span class="service-arrow">▼</span>
+            </div>
+            <div class="service-details">
+                Spălare premium, decontaminare, polish în mai multe etape și finisaj. Rezultatul: un exterior curat, lucios și protejat.
+            </div>
+        </div>
+        <div class="service-item">
+            <div class="service-header" onclick="toggleService(this)">
+                <span class="service-num">04</span>
+                <span class="service-title">Protecție de lungă durată</span>
+                <span class="service-arrow">▼</span>
+            </div>
+            <div class="service-details">
+                Tratamente ceramice și protecții pe jante, geamuri și caroserie. Păstrează aspectul mașinii pentru luni întregi.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery" id="galerie">
+    <div class="section-title">
+        <h2>Rezultatele noastre</h2>
+        <p>Mașini după detailing</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="IMG_2794.jpeg" alt="BMW Seria 3 E91">
+            <div class="gallery-caption">BMW Seria 3 E91</div>
+        </div>
+        <div class="gallery-item">
+            <img src="IMG_2791.jpeg" alt="Passat B5.5 Break">
+            <div class="gallery-caption">Passat B5.5 Break</div>
+        </div>
+        <div class="gallery-item">
+            <img src="IMG_2795.jpeg" alt="Audi A4 B8 Break">
+            <div class="gallery-caption">Audi A4 B8 Break</div>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <div class="about-box">
+        <h2>Despre LuxyGarage</h2>
+        <p>Lucrăm cu atenție și răbdare. Fiecare mașină este tratată individual, iar noi folosim produse de calitate.</p>
+        <p>Nu promitem minuni, dar promitem că mașina ta va arăta vizibil mai bine când o ridici.</p>
+        <div class="location-box">
+            <h3>Locație</h3>
+            <p>Iași, Copou<br>Șoseaua Sărărie nr. 19</p>
+            <a href="https://maps.google.com/?q=Șoseaua+Sărărie+19,+Iași" target="_blank">Deschide pe Google Maps →</a>
+        </div>
+    </div>
+</section>
+
+<section class="booking" id="programare">
+    <div class="section-title">
+        <h2>Programează-te</h2>
+        <p>Completează și se deschide WhatsApp</p>
+    </div>
+    <form class="booking-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nume</label>
+                <input type="text" name="name" required placeholder="Numele tău">
+            </div>
+            <div class="form-group">
+                <label>Telefon</label>
+                <input type="tel" name="phone" required placeholder="07xx xxx xxx">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Marca & Model</label>
+            <input type="text" name="car" required placeholder="ex: BMW 320d E91">
+        </div>
+        <div class="form-group">
+            <label>Serviciu</label>
+            <select name="service" required>
+                <option value="">Alege serviciul...</option>
+                <option value="exterior">Detailing Exterior</option>
+                <option value="interior">Detailing Interior</option>
+                <option value="ceramic">Protecție Ceramică</option>
+                <option value="polish">Polish</option>
+                <option value="full">Pachet Complet</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Data dorită</label>
+            <input type="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label>Observații</label>
+            <textarea name="notes" placeholder="Ce vrei să facem la mașină..."></textarea>
+        </div>
+        <button type="submit" class="btn">Trimite pe WhatsApp</button>
+    </form>
+</section>
+
+<div class="contact-bar">
+    <div class="contact-phone">
+        <div class="phone-icon">📞</div>
+        <div class="phone-text">
+            <small>PROGRAMĂRI</small>
+            <a href="tel:0751777975">0751 777 975</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 LuxyGarage · Șoseaua Sărărie 19, Copou, Iași<br>Mașina ta mereu ca nouă</p>
+</footer>
+
+<script>
+    function toggleService(header) {
+        const item = header.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.service-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        const form = e.target;
+        const data = new FormData(form);
+        const name = data.get('name');
+        const phone = data.get('phone');
+        const car = data.get('car');
+        const service = data.get('service');
+        const date = data.get('date');
+        const notes = data.get('notes') || 'Fără observații';
+
+        const serviceNames = {
+            exterior: 'Detailing Exterior',
+            interior: 'Detailing Interior',
+            ceramic: 'Protecție Ceramică',
+            polish: 'Polish',
+            full: 'Pachet Complet'
+        };
+
+        const message = `Salut! Vreau programare la LuxyGarage.%0A%0A` +
+                        `👤 Nume: ${name}%0A` +
+                        `📞 Telefon: ${phone}%0A` +
+                        `🚗 Mașină: ${car}%0A` +
+                        `✨ Serviciu: ${serviceNames[service] || service}%0A` +
+                        `📅 Data: ${date}%0A` +
+                        `📝 Observații: ${notes}`;
+
+        window.open(`https://wa.me/40751777975?text=${message}`, '_blank');
+        form.reset();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.service-item, .section-title, .gallery-item, .about-box, .booking-form').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>
