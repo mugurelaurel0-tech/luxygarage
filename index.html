@@ -3,195 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LuxyGarage | Premium Auto Detailing</title>
-    <meta name="description" content="LuxyGarage - Servicii premium de detailing auto. Protecție ceramică, polish profesional și detailing interior de top.">
+    <title>LuxyGarage | Detailing Auto Profesional</title>
+    <meta name="description" content="LuxyGarage - Detailing auto profesional. Interior, exterior, polish și protecție ceramică. Programări rapide pe WhatsApp.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #111111;
-            --gold: #c9a227;
-            --gold-light: #e0c15a;
-            --text: #f5f5f5;
-            --text-muted: #a0a0a0;
-            --border: #222;
+            --primary: #1e88e5;
+            --primary-dark: #1565c0;
+            --accent: #ff6d00;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            overflow-x: hidden;
         }
 
+        /* Header */
         header {
-            position: fixed;
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            position: sticky;
             top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s ease;
+            z-index: 100;
         }
-
         .nav-container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 1.1rem 2rem;
+            padding: 1rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: var(--gold);
-            letter-spacing: 1px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
             text-decoration: none;
         }
-
-        .logo span {
-            color: var(--text);
-            font-weight: 400;
-        }
-
+        .logo span { color: var(--text); }
         nav ul {
             display: flex;
-            gap: 2.2rem;
+            gap: 1.8rem;
             list-style: none;
         }
-
         nav a {
-            color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            color: var(--text-light);
             font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
+            font-size: 0.95rem;
+            transition: color 0.2s;
         }
-
-        nav a:hover {
-            color: var(--gold);
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: width 0.3s;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            background: var(--gold);
-            color: #000 !important;
-            padding: 0.55rem 1.3rem;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        .nav-cta:hover {
-            background: var(--gold-light);
-        }
-
-        .nav-cta::after {
-            display: none;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            width: 24px;
-            height: 2px;
-            background: var(--text);
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            padding: 0 2rem;
-            background: radial-gradient(ellipse at 50% 0%, #1a1a1a 0%, #0a0a0a 70%);
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" stroke="%23c9a227" stroke-width="0.3" stroke-opacity="0.07" width="100" height="100"/></svg>');
-            opacity: 0.4;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            animation: fadeUp 1.1s ease-out;
-        }
-
-        .hero-badge {
+        nav a:hover { color: var(--primary); }
+        .btn {
             display: inline-block;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 0.4rem 1.2rem;
-            margin-bottom: 1.8rem;
-            border-radius: 30px;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            padding: 0.7rem 1.4rem;
+            border-radius: 8px;
             font-weight: 600;
-            line-height: 1.15;
-            margin-bottom: 1.2rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-accent:hover {
+            background: #e65100;
         }
 
-        .hero h1 span {
-            color: var(--gold);
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
         }
-
+        .hero-content { max-width: 700px; margin: 0 auto; }
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .stars { color: #fbbf24; letter-spacing: 1px; }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
         .hero p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 560px;
-            margin: 0 auto 2.5rem;
-            font-weight: 300;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
         }
-
         .hero-buttons {
             display: flex;
             gap: 1rem;
@@ -199,619 +129,391 @@
             flex-wrap: wrap;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.95rem 2rem;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--gold);
-            color: #000;
-        }
-
-        .btn-primary:hover {
-            background: var(--gold-light);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(201, 162, 39, 0.25);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid #444;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        section {
-            padding: 6rem 2rem;
-        }
-
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-        }
-
-        .section-header {
+        /* Sections */
+        section { padding: 4.5rem 1.5rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
         }
-
-        .section-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            margin-bottom: 0.8rem;
+        .section-title h2 {
+            font-size: 1.9rem;
+            margin-bottom: 0.5rem;
         }
-
-        .section-header p {
-            color: var(--text-muted);
-            max-width: 520px;
+        .section-title p {
+            color: var(--text-light);
+            max-width: 500px;
             margin: 0 auto;
         }
 
-        .gold-line {
-            width: 60px;
-            height: 2px;
-            background: var(--gold);
-            margin: 1.2rem auto 0;
-        }
-
+        /* Services */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.8rem;
+            gap: 1.5rem;
         }
-
         .service-card {
-            background: var(--bg-card);
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.8rem;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 2.2rem 1.8rem;
-            transition: all 0.35s ease;
-            position: relative;
-            overflow: hidden;
+            transition: all 0.25s;
         }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            opacity: 0;
-            transition: opacity 0.35s;
-        }
-
         .service-card:hover {
-            transform: translateY(-6px);
-            border-color: #333;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            border-color: #bbdefb;
         }
-
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        .service-icon {
-            font-size: 2rem;
-            margin-bottom: 1.2rem;
-            color: var(--gold);
-        }
-
         .service-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.7rem;
-            font-weight: 600;
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary);
         }
-
         .service-card p {
-            color: var(--text-muted);
+            color: var(--text-light);
             font-size: 0.95rem;
         }
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
+        /* About */
+        .about-box {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
         }
-
-        .about-text h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.4rem;
-            margin-bottom: 1.5rem;
+        .about-box p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
         }
-
-        .about-text p {
-            color: var(--text-muted);
-            margin-bottom: 1.2rem;
-        }
-
         .stats {
             display: flex;
-            gap: 2.5rem;
-            margin-top: 2.5rem;
-        }
-
-        .stat h4 {
-            font-size: 2rem;
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        .stat span {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .about-visual {
-            background: linear-gradient(145deg, #1a1a1a, #111);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            height: 380px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            position: relative;
-            overflow: hidden;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        .stat span {
+            font-size: 0.9rem;
+            color: var(--text-light);
         }
 
-        .about-visual::after {
-            content: 'PREMIUM DETAILING';
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            color: var(--gold);
-            letter-spacing: 3px;
-            opacity: 0.7;
-        }
-
+        /* Booking */
         .booking {
-            background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+            background: #e3f2fd;
         }
-
         .booking-form {
-            max-width: 700px;
+            background: var(--white);
+            max-width: 620px;
             margin: 0 auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2.8rem;
+            padding: 2.2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
         }
-
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.2rem;
-            margin-bottom: 1.2rem;
+            gap: 1rem;
+            margin-bottom: 1rem;
         }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
+        .form-group { margin-bottom: 1rem; }
         .form-group label {
             display: block;
             font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 0.45rem;
             font-weight: 500;
+            margin-bottom: 0.35rem;
+            color: var(--text);
         }
-
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            background: #0d0d0d;
-            border: 1px solid #2a2a2a;
-            border-radius: 5px;
-            padding: 0.85rem 1rem;
-            color: var(--text);
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             font-family: inherit;
             font-size: 0.95rem;
-            transition: border-color 0.3s;
+            transition: border 0.2s;
         }
-
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: var(--gold);
+            border-color: var(--primary);
         }
+        .form-group textarea { min-height: 90px; resize: vertical; }
+        .form-submit { width: 100%; margin-top: 0.5rem; }
 
-        .form-group textarea {
-            resize: vertical;
-            min-height: 110px;
-        }
-
-        .form-submit {
-            width: 100%;
-            margin-top: 0.5rem;
-        }
-
+        /* Contact */
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
         }
-
         .contact-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 2.2rem;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.8rem;
             text-align: center;
-            transition: all 0.3s;
+            border: 1px solid var(--border);
         }
-
-        .contact-card:hover {
-            border-color: #333;
-            transform: translateY(-4px);
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
         }
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-card a:hover { text-decoration: underline; }
 
-        .contact-card .icon {
-            font-size: 1.8rem;
-            color: var(--gold);
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 0.8rem;
+        }
+        footer a:hover { color: white; }
+        .footer-logo {
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
             margin-bottom: 1rem;
         }
 
-        .contact-card h3 {
-            margin-bottom: 0.6rem;
-            font-size: 1.15rem;
-        }
-
-        .contact-card a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .contact-card a:hover {
-            color: var(--gold);
-        }
-
-        .phone-link {
-            font-size: 1.25rem;
-            color: var(--gold) !important;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        footer {
-            background: #080808;
-            border-top: 1px solid var(--border);
-            padding: 3.5rem 2rem 2rem;
-        }
-
-        .footer-content {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .footer-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            color: var(--gold);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 1.8rem;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--gold);
-        }
-
-        .copyright {
-            width: 100%;
-            text-align: center;
-            margin-top: 2.5rem;
-            padding-top: 1.8rem;
-            border-top: 1px solid var(--border);
-            color: #555;
-            font-size: 0.85rem;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 900px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .about-visual {
-                height: 280px;
-            }
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-            .hamburger {
-                display: flex;
-            }
-            .stats {
-                gap: 1.5rem;
-            }
+        @media (max-width: 700px) {
+            nav ul { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .stats { gap: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="#" class="logo">Luxy<span>Garage</span></a>
-            <nav>
-                <ul>
-                    <li><a href="#servicii">Servicii</a></li>
-                    <li><a href="#despre">Despre</a></li>
-                    <li><a href="#programare">Programare</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="#programare" class="nav-cta">Rezervă acum</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+<header>
+    <div class="nav-container">
+        <a href="#" class="logo">Luxy<span>Garage</span></a>
+        <nav>
+            <ul>
+                <li><a href="#servicii">Servicii</a></li>
+                <li><a href="#despre">Despre</a></li>
+                <li><a href="#programare">Programare</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#programare" class="btn btn-primary">Programează-te</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.7 / 5</span>
+            <span style="color:#94a3b8; font-weight:400;">• pe baza recenziilor</span>
+        </div>
+        <h1>Detailing auto făcut cu grijă</h1>
+        <p>Curățăm, protejăm și readucem luciul mașinii tale. Lucrăm cu produse de calitate și ne ocupăm de fiecare detaliu.</p>
+        <div class="hero-buttons">
+            <a href="#programare" class="btn btn-accent">Vreau programare</a>
+            <a href="#servicii" class="btn btn-primary">Vezi serviciile</a>
+        </div>
+    </div>
+</section>
+
+<section id="servicii">
+    <div class="container">
+        <div class="section-title">
+            <h2>Ce facem pentru mașina ta</h2>
+            <p>Servicii complete de detailing, adaptate stării și nevoilor mașinii.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Detailing Exterior</h3>
+                <p>Spălare atentă, decontaminare, polish și protecție. Mașina iese cu un luciu frumos și curat.</p>
+            </div>
+            <div class="service-card">
+                <h3>Detailing Interior</h3>
+                <p>Curățare profundă a tapițeriei, piele, plasticuri și tratament împotriva mirosurilor.</p>
+            </div>
+            <div class="service-card">
+                <h3>Protecție Ceramică</h3>
+                <p>Aplicăm coating ceramic pentru protecție de lungă durată și un aspect mereu curat.</p>
+            </div>
+            <div class="service-card">
+                <h3>Polish & Corecție</h3>
+                <p>Eliminăm zgârieturile fine și hologramele. Redăm luciul original al vopselei.</p>
+            </div>
+            <div class="service-card">
+                <h3>Pachet Complet</h3>
+                <p>Exterior + Interior + Protecție. Soluția ideală când vrei rezultatul maxim.</p>
+            </div>
+            <div class="service-card">
+                <h3>Întreținere</h3>
+                <p>Programe periodice ca mașina să arate mereu bine, fără efort din partea ta.</p>
             </div>
         </div>
-    </header>
+    </div>
+</section>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">Premium Auto Detailing</div>
-            <h1>Perfecțiunea<br><span>detaliilor</span></h1>
-            <p>Servicii de detailing auto de înaltă calitate. Protecție ceramică, polish profesional și îngrijire interioară de top pentru mașina ta.</p>
-            <div class="hero-buttons">
-                <a href="#programare" class="btn btn-primary">Programează-te</a>
-                <a href="#servicii" class="btn btn-outline">Vezi serviciile</a>
-            </div>
+<section id="despre">
+    <div class="container">
+        <div class="section-title">
+            <h2>Despre LuxyGarage</h2>
         </div>
-    </section>
-
-    <section id="servicii">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2>Serviciile noastre</h2>
-                <div class="gold-line"></div>
-                <p>Fiecare detaliu contează. Oferim pachete complete adaptate nevoilor mașinii tale.</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card fade-in">
-                    <div class="service-icon">✦</div>
-                    <h3>Detailing Exterior</h3>
-                    <p>Spălare premium, decontaminare, polish în mai multe etape și protecție ceramică de lungă durată.</p>
+        <div class="about-box">
+            <p>La LuxyGarage lucrăm cu atenție și răbdare. Fiecare mașină este tratată individual, iar noi folosim doar produse de calitate.</p>
+            <p>Nu promitem minuni, dar promitem că mașina ta va arăta vizibil mai bine când o ridici.</p>
+            <div class="stats">
+                <div class="stat">
+                    <strong>4.7★</strong>
+                    <span>Rating mediu</span>
                 </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">✦</div>
-                    <h3>Detailing Interior</h3>
-                    <p>Curățare profundă a tapițeriei, piele, plasticuri și tratamente anti-bacteriene pentru un habitaclu impecabil.</p>
+                <div class="stat">
+                    <strong>500+</strong>
+                    <span>Mașini detalate</span>
                 </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">✦</div>
-                    <h3>Protecție Ceramică</h3>
-                    <p>Aplicare profesională de coating ceramic 9H. Protecție UV, hidrofobie și luciu intens pe termen lung.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">✦</div>
-                    <h3>Polish & Corecție</h3>
-                    <p>Eliminarea zgârieturilor, swirl-urilor și oxidării. Restaurare a vopselei la aspect de showroom.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">✦</div>
-                    <h3>Pachete Full Detail</h3>
-                    <p>Combinații complete exterior + interior + protecție. Soluția ideală pentru rezultate maxime.</p>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">✦</div>
-                    <h3>Întreținere</h3>
-                    <p>Programe de mentenanță lunară sau trimestrială pentru a menține aspectul premium al mașinii.</p>
+                <div class="stat">
+                    <strong>100%</strong>
+                    <span>Clienți mulțumiți</span>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="despre">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-text fade-in">
-                    <h2>De ce LuxyGarage?</h2>
-                    <p>La LuxyGarage nu facem doar curățenie. Transformăm mașina ta într-o piesă de artă. Folosim doar produse premium, tehnici profesionale și o atenție obsesivă la detalii.</p>
-                    <p>Fiecare proiect este tratat individual, cu pasiune și precizie. Rezultatul? O mașină care arată și se simte ca nouă.</p>
-                    <div class="stats">
-                        <div class="stat">
-                            <h4>500+</h4>
-                            <span>Mașini detalate</span>
-                        </div>
-                        <div class="stat">
-                            <h4>100%</h4>
-                            <span>Clienți mulțumiți</span>
-                        </div>
-                        <div class="stat">
-                            <h4>5★</h4>
-                            <span>Rating mediu</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-visual fade-in"></div>
-            </div>
+<section id="programare" class="booking">
+    <div class="container">
+        <div class="section-title">
+            <h2>Programează-te</h2>
+            <p>Completează formularul și se deschide WhatsApp cu mesajul gata de trimis.</p>
         </div>
-    </section>
-
-    <section id="programare" class="booking">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2>Programează-te</h2>
-                <div class="gold-line"></div>
-                <p>Completează formularul și te contactăm în cel mai scurt timp pentru confirmare.</p>
-            </div>
-            <form class="booking-form fade-in" onsubmit="handleSubmit(event)">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Nume complet</label>
-                        <input type="text" name="name" required placeholder="Ion Popescu">
-                    </div>
-                    <div class="form-group">
-                        <label>Telefon</label>
-                        <input type="tel" name="phone" required placeholder="07xx xxx xxx">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Marca & Model</label>
-                        <input type="text" name="car" required placeholder="ex: BMW Seria 5">
-                    </div>
-                    <div class="form-group">
-                        <label>Serviciu dorit</label>
-                        <select name="service" required>
-                            <option value="">Selectează...</option>
-                            <option value="exterior">Detailing Exterior</option>
-                            <option value="interior">Detailing Interior</option>
-                            <option value="ceramic">Protecție Ceramică</option>
-                            <option value="polish">Polish & Corecție</option>
-                            <option value="full">Pachet Full Detail</option>
-                            <option value="mentenanta">Întreținere</option>
-                        </select>
-                    </div>
+        <form class="booking-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nume complet</label>
+                    <input type="text" name="name" required placeholder="Ion Popescu">
                 </div>
                 <div class="form-group">
-                    <label>Data preferată</label>
-                    <input type="date" name="date" required>
+                    <label>Telefon</label>
+                    <input type="tel" name="phone" required placeholder="07xx xxx xxx">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Marca & Model</label>
+                    <input type="text" name="car" required placeholder="ex: BMW Seria 5">
                 </div>
                 <div class="form-group">
-                    <label>Observații (opțional)</label>
-                    <textarea name="notes" placeholder="Detalii suplimentare despre mașină sau preferințe..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary form-submit">Trimite solicitarea</button>
-            </form>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2>Contact</h2>
-                <div class="gold-line"></div>
-                <p>Suntem aici pentru tine. Contactează-ne direct sau urmărește-ne pe TikTok.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-card fade-in">
-                    <div class="icon">📞</div>
-                    <h3>Telefon</h3>
-                    <a href="tel:0751777975" class="phone-link">0751 777 975</a>
-                </div>
-                <div class="contact-card fade-in">
-                    <div class="icon">📱</div>
-                    <h3>TikTok</h3>
-                    <a href="https://www.tiktok.com/@luxygarage" target="_blank" rel="noopener">@luxygarage</a>
-                </div>
-                <div class="contact-card fade-in">
-                    <div class="icon">📍</div>
-                    <h3>Locație</h3>
-                    <a href="#">Programează și află adresa</a>
+                    <label>Serviciu dorit</label>
+                    <select name="service" required>
+                        <option value="">Alege...</option>
+                        <option value="exterior">Detailing Exterior</option>
+                        <option value="interior">Detailing Interior</option>
+                        <option value="ceramic">Protecție Ceramică</option>
+                        <option value="polish">Polish & Corecție</option>
+                        <option value="full">Pachet Complet</option>
+                        <option value="mentenanta">Întreținere</option>
+                    </select>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="form-group">
+                <label>Data preferată</label>
+                <input type="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label>Observații (opțional)</label>
+                <textarea name="notes" placeholder="Spune-ne mai multe despre mașină sau ce vrei să facem..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent form-submit">Trimite pe WhatsApp</button>
+        </form>
+    </div>
+</section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">LuxyGarage</div>
-            <div class="footer-links">
-                <a href="#servicii">Servicii</a>
-                <a href="#programare">Programare</a>
-                <a href="https://www.tiktok.com/@luxygarage" target="_blank">TikTok</a>
+<section id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact</h2>
+            <p>Sună-ne sau scrie-ne pe TikTok.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Telefon</h3>
                 <a href="tel:0751777975">0751 777 975</a>
             </div>
+            <div class="contact-card">
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/40751777975" target="_blank">Scrie-ne acum</a>
+            </div>
+            <div class="contact-card">
+                <h3>TikTok</h3>
+                <a href="https://www.tiktok.com/@luxygarage" target="_blank">@luxygarage</a>
+            </div>
         </div>
-        <div class="copyright">
-            © 2026 LuxyGarage. Toate drepturile rezervate.
-        </div>
-    </footer>
+    </div>
+</section>
 
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.15 });
+<footer>
+    <div class="footer-logo">LuxyGarage</div>
+    <div>
+        <a href="#servicii">Servicii</a>
+        <a href="#programare">Programare</a>
+        <a href="https://www.tiktok.com/@luxygarage" target="_blank">TikTok</a>
+        <a href="tel:0751777975">0751 777 975</a>
+    </div>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem;">© 2026 LuxyGarage. Toate drepturile rezervate.</p>
+</footer>
 
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+<script>
+    function handleSubmit(e) {
+        e.preventDefault();
+        const form = e.target;
+        const data = new FormData(form);
 
-        function handleSubmit(e) {
-            e.preventDefault();
-            const form = e.target;
-            const data = new FormData(form);
-            const name = data.get('name');
-            
-            alert(`Mulțumim, ${name}!\n\nSolicitarea ta a fost înregistrată. Te vom contacta în cel mai scurt timp pe numărul de telefon furnizat.\n\nLuxyGarage`);
-            form.reset();
-        }
+        const name = data.get('name');
+        const phone = data.get('phone');
+        const car = data.get('car');
+        const service = data.get('service');
+        const date = data.get('date');
+        const notes = data.get('notes') || 'Fără observații';
 
-        document.querySelector('.hamburger')?.addEventListener('click', () => {
-            const nav = document.querySelector('nav ul');
-            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
-            nav.style.flexDirection = 'column';
-            nav.style.position = 'absolute';
-            nav.style.top = '70px';
-            nav.style.right = '20px';
-            nav.style.background = '#111';
-            nav.style.padding = '1.5rem';
-            nav.style.borderRadius = '8px';
-            nav.style.border = '1px solid #333';
-        });
-    </script>
+        const serviceNames = {
+            exterior: 'Detailing Exterior',
+            interior: 'Detailing Interior',
+            ceramic: 'Protecție Ceramică',
+            polish: 'Polish & Corecție',
+            full: 'Pachet Complet',
+            mentenanta: 'Întreținere'
+        };
+
+        const serviceText = serviceNames[service] || service;
+
+        const message = `Salut! Vreau să mă programez la LuxyGarage.%0A%0A` +
+                        `👤 Nume: ${name}%0A` +
+                        `📞 Telefon: ${phone}%0A` +
+                        `🚗 Mașină: ${car}%0A` +
+                        `✨ Serviciu: ${serviceText}%0A` +
+                        `📅 Data dorită: ${date}%0A` +
+                        `📝 Observații: ${notes}`;
+
+        window.open(`https://wa.me/40751777975?text=${message}`, '_blank');
+        form.reset();
+    }
+</script>
 </body>
 </html>
